@@ -2,15 +2,22 @@
 import { defineConfig } from "astro/config";
 
 import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
+import sitemap from "@astrojs/sitemap";
+import tailwindcss from "tailwindcss";
+import autoprefixer from "autoprefixer";
 
 import { template } from "./src/settings";
 
-import sitemap from "@astrojs/sitemap";
-
 // https://astro.build/config
 export default defineConfig({
-    integrations: [react(), tailwind(), sitemap()],
+    integrations: [react(), sitemap()],
+    vite: {
+        css: {
+            postcss: {
+                plugins: [tailwindcss(), autoprefixer()],
+            },
+        },
+    },
     site: template.website_url,
     base: template.base,
 });
