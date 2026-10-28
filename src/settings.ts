@@ -1,5 +1,13 @@
-export const profile = {
-	fullName: 'Your Name',
+interface Profile {
+	fullName: string
+	title: string
+	institute: string
+	author_name: string
+	research_areas: { title: string; description: string; field: string }[]
+}
+
+export const profile: Profile = {
+	fullName: 'Marco Schäfer',
 	title: '',
 	institute: '',
 	author_name: '', // Author name to be highlighted in the papers section
@@ -36,5 +44,4 @@ export const template = {
 export const seo = {
 	default_title: 'Astro Academia',
 	default_description: 'Astro Academia is a template for academic websites.',
-	default_image: '/images/astro-academia.png',
 }
