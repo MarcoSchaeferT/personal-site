@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+import { profile } from '@/settings';
+
+const projects = (await getCollection('projects')).sort(
+	(a, b) => Date.parse(b.data.date) - Date.parse(a.data.date),
+);
+---
+
+<Layout title={`Projects | ${profile.fullName}`}>
+	<div>
+		<h1 class='text-3xl font-bold mb-4'>Projects</h1>
+		<p class='text-base-content/80 mb-8 max-w-2xl'>
+			Selected engineering work, industry case studies, and applied research projects.
+		</p>
+
+		{
+			projects.length > 0 ? (
+				<div class='grid gap-6'>
+					{projects.map((project) => (
+						<ProjectCard project={project} />
+					))}
+				</div>
+			) : (
+				<div class='p-6 rounded-xl bg-base-200 text-base-content/80'>
+					<p>
+						Projects are coming soon. Add Markdown case studies in{' '}
+						<code>src/content/projects/</code> to display them here.
+					</p>
+				</div>
+			)
+		}
+	</div>
+</Layout>

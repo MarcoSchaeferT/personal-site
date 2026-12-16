@@ -1,12 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content'
-import { getTagUrl, trimExcerpt } from '@/lib/utils'
-import { template } from '@/settings'
+import type { CollectionEntry } from 'astro:content';
+import { getTagUrl, trimExcerpt } from '@/lib/utils';
+import { template } from '@/settings';
 
 interface Props {
-    post: CollectionEntry<'blog'>
+	post: CollectionEntry<'blog'>;
 }
-const { post } = Astro.props
+const { post } = Astro.props;
 ---
 
 <article class='card bg-base-200 transition-all'>
@@ -17,18 +17,30 @@ const { post } = Astro.props
 					{post.data.title}
 				</a>
 			</h2>
-			{post.data.tags?.[0] && (
-				<a href={getTagUrl(post.data.tags[0])} rel='tag' class='badge badge-accent badge-outline p-4 hover:underline'>
-					{post.data.tags[0]}
-				</a>
-			)}
+			{
+				post.data.tags && post.data.tags.length > 0 && (
+					<div class='flex flex-wrap gap-2'>
+						{post.data.tags.map((tag) => (
+							<a
+								href={getTagUrl(tag)}
+								rel='tag'
+								class='badge badge-accent badge-outline p-3 hover:underline'
+							>
+								{tag}
+							</a>
+						))}
+					</div>
+				)
+			}
 		</div>
-		<time datetime={post.data.date} class='text-sm text-base-content/71'>
-			{new Date(post.data.date).toLocaleDateString('en-US', {
-				year: 'numeric',
-				month: 'long',
-				day: 'numeric',
-			})}
+		<time datetime={post.data.date} class='text-sm text-base-content/70'>
+			{
+				new Date(post.data.date).toLocaleDateString('en-US', {
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric',
+				})
+			}
 		</time>
 		<p class='mt-4'>{trimExcerpt(post.data.excerpt)}</p>
 		<div class='card-actions justify-end'>

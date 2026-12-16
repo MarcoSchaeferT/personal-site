@@ -1,63 +1,38 @@
-export const experiences = [
+import type { Education, Experience, Publication, Skill } from '@/types/cv';
+
+export const experiences: Experience[] = [
 	{
-		company: '',
-		time: '',
-		title: '',
-		location: '',
-		description: '',
+		company: 'Example Org',
+		time: '2024 - Present',
+		title: 'Software Engineer',
+		location: 'Remote',
+		description: 'Dummy experience entry.',
 	},
-	// {
-	// 	company: 'Radium Institute (Institut du Radium)',
-	// 	time: '1914 - 1934',
-	// 	title: 'Director',
-	// 	location: 'Paris, France',
-	// 	description: 'Led groundbreaking studies on radioactivity and mentored future Nobel Prize laureates.',
-	// },
 ];
 
-export const education = [
+export const education: Education[] = [
 	{
-		school: '',
-		time: '',
-		degree: '',
-		location: '',
-		description: '',
+		school: 'Example University',
+		time: '2020 - 2024',
+		degree: 'B.Sc. Computer Science',
+		location: 'Berlin',
+		description: 'Dummy education entry.',
 	},
-	// {
-	// 	school: 'University of Paris',
-	// 	time: '1891 - 1895',
-	// 	degree: 'Master’s in Physics and Mathematics',
-	// 	location: 'Paris, France',
-	// 	description: 'Graduated at the top of her class in physics and second in mathematics.',
-	// },
 ];
 
-export const skills = [
+export const skills: Skill[] = [
 	{
-		title: '',
-		description: '',
+		title: 'Core Stack',
+		description: 'TypeScript, Astro, Node.js',
 	},
-	// {
-	// 	title: 'Experimental Techniques',
-	// 	description: 'Spectroscopy, Isolation of Radioactive Elements, Radiation Measurement',
-	// },
 ];
 
-export const publications = [
+export const publications: Publication[] = [
 	{
-		title: '',
-		authors: '',
-		journal: '',
-		time: '',
-		link: '',
-		abstract: '',
+		title: 'Example Paper Title',
+		authors: 'Marco Schäfer',
+		journal: 'Example Journal',
+		time: '2025',
+		abstract: 'Dummy publication summary.',
 	},
-	// {
-	// 	title: 'The Radiation of Uranium Compounds',
-	// 	authors: 'Marie Curie',
-	// 	journal: 'Comptes Rendus de l’Académie des Sciences',
-	// 	time: '1898',
-	// 	link: '#',
-	// 	abstract: 'Early research leading to the identification of uranium’s radioactive properties.',
-	// },
 ];

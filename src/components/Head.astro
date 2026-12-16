@@ -21,7 +21,7 @@ const feedURL = new URL('rss.xml', new URL(`${template.base}/`, Astro.site))
 <link
 	rel='icon'
 	type='image/svg+xml'
-	href='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>'
+	href={`${template.base}/favicon.svg`}
 />
 <meta name='generator' content={Astro.generator} />
 
@@ -55,8 +55,10 @@ const feedURL = new URL('rss.xml', new URL(`${template.base}/`, Astro.site))
 <script is:inline define:vars={{ lightTheme: template.lightTheme, darkTheme: template.darkTheme }}>
   try {
     const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const defaultTheme = prefersDark ? darkTheme : lightTheme;
     document.documentElement.dataset.theme =
-      savedTheme === lightTheme || savedTheme === darkTheme ? savedTheme : lightTheme;
+      savedTheme === lightTheme || savedTheme === darkTheme ? savedTheme : defaultTheme;
   } catch {
     document.documentElement.dataset.theme = lightTheme;
   }

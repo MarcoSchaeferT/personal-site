@@ -1,29 +1,68 @@
 ---
-import { Image } from 'astro:assets'
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { template } from '@/settings';
+import SocialIcons from './SocialIcons.astro';
 
-import SocialIcons from './SocialIcons.astro'
+interface Props {
+	fullName: string;
+	title?: string;
+	institute?: string;
+	bio?: string;
+	cvPdf?: string;
+	profilePicture: ImageMetadata;
+}
 
-
-const {fullName, title, institute, profilePicture} = Astro.props
+const { fullName, title, institute, bio, cvPdf, profilePicture } = Astro.props;
+const base = template.base.replace(/\/$/, '');
+const subtitle = [title, institute].filter(Boolean).join(' · ');
+const cvPdfHref = cvPdf
+	? /^https?:\/\//i.test(cvPdf)
+		? cvPdf
+		: `${base}/${cvPdf.replace(/^\//, '')}`
+	: '';
 ---
+
 <div class='flex-1'>
-  <h1 class='text-4xl font-bold mb-4'>
-    Welcome! I'm <span class='text-secondary'>{fullName}</span>
-  </h1>
-  <p class='text-xl text-gray-600 mb-4'>{title}{institute ? ` at ${institute}` : ''}</p>
-  <p class='text-lg mb-6'>
-    Brief impactful description of your research focus and academic mission.
-    Highlight your key contributions and areas of expertise.
-  </p>
-  <div class='flex gap-4'>
-    <SocialIcons />
-  </div>
+	<h1 class='text-4xl font-bold mb-4'>
+		Hi, I'm <span class='text-secondary'>{fullName}</span>
+	</h1>
+	{
+		subtitle && (
+			<p class='text-xl text-base-content/70 mb-4'>{subtitle}</p>
+		)
+	}
+	{
+		bio && (
+			<p class='text-lg text-base-content/90 mb-6 leading-relaxed'>{bio}</p>
+		)
+	}
+	<div class='flex flex-wrap items-center gap-3 mb-6'>
+		<a href={`${base}/projects`} class='btn btn-primary'>
+			View Projects
+		</a>
+		<a href={`${base}/cv`} class='btn btn-outline'>
+			View CV
+		</a>
+		{
+			cvPdfHref && (
+				<a
+					href={cvPdfHref}
+					target='_blank'
+					rel='noopener noreferrer'
+					class='btn btn-ghost'
+				>
+					Download CV (PDF)
+				</a>
+			)
+		}
+	</div>
+	<SocialIcons />
 </div>
-<div class='size-72 lg:block hidden'>
-  <!-- Add your profile image -->
-  <Image
-    src={profilePicture}
-    alt={fullName}
-    class='w-full h-full mask mask-circle size-44'
-  />
+<div class='size-72 lg:block hidden shrink-0'>
+	<Image
+		src={profilePicture}
+		alt={`Profile picture of ${fullName}`}
+		class='w-full h-full mask mask-circle object-cover'
+	/>
 </div>

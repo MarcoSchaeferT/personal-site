@@ -3,11 +3,11 @@ import { isExperience } from '@/types/cv';
 import type { Experience, Education } from '@/types/cv';
 
 interface Props {
-	elements: (Experience | Education)[]
-	colored: boolean
+	elements: (Experience | Education)[];
+	colored: boolean;
 }
 
-const { elements, colored } = Astro.props
+const { elements, colored } = Astro.props;
 ---
 
 <ul
@@ -16,12 +16,14 @@ const { elements, colored } = Astro.props
 	{
 		elements.map((element, index) => (
 			<li>
+				{index > 0 && <hr class:list={[{ 'bg-accent': colored }]} />}
 				<div class='timeline-middle'>
 					<svg
 						xmlns='http://www.w3.org/2000/svg'
 						viewBox='0 0 20 20'
 						fill='currentColor'
-            class:list={[{ 'text-accent': colored }, 'h-5 w-5']}
+						aria-hidden='true'
+						class:list={[{ 'text-accent': colored }, 'h-5 w-5']}
 					>
 						<path
 							fill-rule='evenodd'
@@ -31,15 +33,32 @@ const { elements, colored } = Astro.props
 					</svg>
 				</div>
 				<div
-					class={`${index % 2 === 0 ? 'timeline-start' : 'timeline-end'} mb-10 md:text-end`}
+					class:list={[
+						index % 2 === 0 ? 'timeline-start md:text-end' : 'timeline-end',
+						'mb-10',
+					]}
 				>
-					<time class='font-mono italic'>{element.time}</time>
-					<div class='text-lg font-black'>{isExperience(element) ? element.title : element.degree}</div>
-					<div>{element.description}</div>
-					<div>{isExperience(element) ? element.company : element.school}</div>
-					<div>{element.location}</div>
+					<time class='font-mono italic text-sm text-base-content/70'>
+						{element.time}
+					</time>
+					<div class='text-lg font-black'>
+						{isExperience(element) ? element.title : element.degree}
+					</div>
+					<div class='font-medium text-base-content/90'>
+						{isExperience(element) ? element.company : element.school}
+						{element.location && (
+							<span class='text-base-content/70 font-normal'>
+								{' '}· {element.location}
+							</span>
+						)}
+					</div>
+					{element.description && (
+						<p class='mt-2 text-base-content/80'>{element.description}</p>
+					)}
 				</div>
-        <hr class:list={[{ 'bg-accent': colored }]} />
+				{index < elements.length - 1 && (
+					<hr class:list={[{ 'bg-accent': colored }]} />
+				)}
 			</li>
 		))
 	}

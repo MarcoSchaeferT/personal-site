@@ -24,3 +24,5 @@ jobs:
         run: npm run lint
       - name: Static analysis
         run: npm run check
+      - name: Build
+        run: npm run build

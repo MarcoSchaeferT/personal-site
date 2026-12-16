@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import { profile, template } from '@/settings';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, role, date, tags, repoUrl, liveUrl, paperUrl } = project.data;
+const { Content } = await render(project);
+const base = template.base.replace(/\/$/, '');
+---
+
+<Layout title={`${title} | ${profile.fullName}`} description={summary}>
+	<div class='max-w-4xl mx-auto'>
+		<a href={`${base}/projects`} class='link link-hover text-accent'>
+			← All projects
+		</a>
+
+		<article class='mt-6'>
+			<header class='mb-8 border-b border-base-300 pb-8'>
+				<h1 class='text-4xl font-bold mb-3 text-base-content'>{title}</h1>
+				{
+					(role || date) && (
+						<p class='text-base-content/70 mb-4'>
+							{[role, date].filter(Boolean).join(' · ')}
+						</p>
+					)
+				}
+				<p class='text-lg text-base-content/85 mb-6'>{summary}</p>
+				{
+					tags.length > 0 && (
+						<div class='flex flex-wrap gap-2 mb-6'>
+							{tags.map((tag) => (
+								<span class='badge badge-outline'>{tag}</span>
+							))}
+						</div>
+					)
+				}
+				{
+					(repoUrl || liveUrl || paperUrl) && (
+						<div class='flex flex-wrap gap-3'>
+							{repoUrl && (
+								<a
+									href={repoUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									class='btn btn-sm btn-outline'
+								>
+									Source Code
+								</a>
+							)}
+							{liveUrl && (
+								<a
+									href={liveUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									class='btn btn-sm btn-primary'
+								>
+									Live Demo
+								</a>
+							)}
+							{paperUrl && (
+								<a
+									href={paperUrl}
+									target='_blank'
+									rel='noopener noreferrer'
+									class='btn btn-sm btn-outline'
+								>
+									Paper
+								</a>
+							)}
+						</div>
+					)
+				}
+			</header>
+
+			<div
+				class='prose max-w-none prose-headings:text-base-content prose-p:text-base-content/85 prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-code:text-accent prose-code:bg-base-200 prose-code:px-1 prose-code:py-0.5 prose-code:rounded'
+			>
+				<Content />
+			</div>
+		</article>
+	</div>
+</Layout>

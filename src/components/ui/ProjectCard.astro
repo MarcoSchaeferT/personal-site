@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { template } from '@/settings';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const base = template.base.replace(/\/$/, '');
+const { title, summary, role, date, tags, repoUrl, liveUrl, paperUrl } = project.data;
+---
+
+<article class='card bg-base-200 transition-all'>
+	<div class='card-body'>
+		<div class='flex flex-wrap justify-between items-start gap-3'>
+			<div>
+				<h2 class='card-title text-xl'>
+					<a href={`${base}/projects/${project.id}`} class='hover:text-accent'>
+						{title}
+					</a>
+				</h2>
+				{
+					(role || date) && (
+						<p class='text-sm text-base-content/70 mt-1'>
+							{[role, date].filter(Boolean).join(' · ')}
+						</p>
+					)
+				}
+			</div>
+			{
+				tags.length > 0 && (
+					<div class='flex flex-wrap gap-2'>
+						{tags.map((tag) => (
+							<span class='badge badge-outline badge-sm'>{tag}</span>
+						))}
+					</div>
+				)
+			}
+		</div>
+		<p class='mt-3 text-base-content/85'>{summary}</p>
+		<div class='card-actions justify-end flex-wrap gap-2 mt-4'>
+			{
+				repoUrl && (
+					<a
+						href={repoUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='btn btn-sm btn-ghost'
+					>
+						Code
+					</a>
+				)
+			}
+			{
+				liveUrl && (
+					<a
+						href={liveUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='btn btn-sm btn-ghost'
+					>
+						Live Demo
+					</a>
+				)
+			}
+			{
+				paperUrl && (
+					<a
+						href={paperUrl}
+						target='_blank'
+						rel='noopener noreferrer'
+						class='btn btn-sm btn-ghost'
+					>
+						Paper
+					</a>
+				)
+			}
+			<a
+				href={`${base}/projects/${project.id}`}
+				class='btn btn-sm btn-secondary text-secondary-content'
+			>
+				Case Study
+			</a>
+		</div>
+	</div>
+</article>

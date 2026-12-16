@@ -2,6 +2,8 @@ interface Profile {
 	fullName: string
 	title: string
 	institute: string
+	bio: string
+	cv_pdf: string
 	author_name: string
 	research_areas: { title: string; description: string; field: string }[]
 }
@@ -10,9 +12,15 @@ export const profile: Profile = {
 	fullName: 'Marco Schäfer',
 	title: '',
 	institute: '',
+	bio: '',
+	cv_pdf: '', // Optional path inside public/, e.g. '/cv.pdf'
 	author_name: '', // Author name to be highlighted in the papers section
 	research_areas: [
-		// { title: 'Physics', description: 'Brief description of the research interest', field: 'physics' },
+		{
+			title: 'Applied Software Engineering',
+			description: 'Dummy research area placeholder.',
+			field: 'computer-science',
+		},
 	],
 }
 
@@ -20,7 +28,7 @@ export const profile: Profile = {
 export const social = {
 	email: '',
 	linkedin: '',
-	x: 'https://www.x.com/',
+	x: '',
 	bluesky: '',
 	github: '',
 	gitlab: '',
@@ -38,10 +46,10 @@ export const template = {
 	darkTheme: 'dim', // Select one of the Daisy UI Themes or create your own
 	excerptLength: 200,
 	postPerPage: 5,
-    base: '/personal-site' // Repository name starting with /
+	base: '/personal-site', // Repository name starting with /
 }
 
 export const seo = {
-	default_title: 'Astro Academia',
-	default_description: 'Astro Academia is a template for academic websites.',
+	default_title: 'Marco Schäfer',
+	default_description: 'Personal portfolio, CV, projects, and publications of Marco Schäfer.',
 }

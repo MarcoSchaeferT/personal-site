@@ -1,16 +1,37 @@
 ---
 import { Image } from "astro:assets";
-import { profile } from "../../settings";
+import { profile, template } from "@/settings";
 import SocialIcons from "./SocialIcons.astro";
 import ProfilePictures from "@/assets/profile_picture.png";
 import { getCollection } from "astro:content";
-import { template } from "@/settings";
 
 const isBlogPopulated = await getCollection("blog").then(
 	(collection) => collection.length > 0,
 );
 
 const { fullName, title } = profile;
+
+const base = template.base.replace(/\/$/, "");
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isActive(path: string, exact = false): boolean {
+	const target = `${base}${path}`.replace(/\/$/, "") || "/";
+	if (exact) {
+		return pathname === target;
+	}
+	return pathname === target || pathname.startsWith(`${target}/`);
+}
+
+const navItems = [
+	{ label: "Home", href: `${base}/`, active: isActive("/", true) },
+	{ label: "Projects", href: `${base}/projects`, active: isActive("/projects") },
+	{ label: "CV", href: `${base}/cv`, active: isActive("/cv") },
+	{ label: "Research", href: `${base}/research`, active: isActive("/research") },
+	{ label: "Papers", href: `${base}/papers`, active: isActive("/papers") },
+	...(isBlogPopulated
+		? [{ label: "Blog", href: `${base}/blog/1`, active: isActive("/blog") }]
+		: []),
+];
 ---
 
 <aside
@@ -18,49 +39,37 @@ const { fullName, title } = profile;
 >
 	<div class="flex flex-col my-8 justify-between h-full">
 		<div>
-			<div class="flex justify-center items-center flex-col">
+			<a href={`${base}/`} class="flex justify-center items-center flex-col group">
 				<Image
 					class="mask mask-circle size-44"
 					src={ProfilePictures}
 					alt={`Profile picture of ${fullName}`}
 				/>
-				<h1 class="text-lg font-black mt-8 hidden lg:block">
-					{title}
+				<p class="text-lg font-black mt-8 hidden lg:block group-hover:text-secondary transition-colors">
+					{title && <span>{title} </span>}
 					<span>{fullName}</span>
-				</h1>
-			</div>
-			<div class="mx-4 mt-16">
-				<ul class="space-y-4 menu grow shrink menu-md overflow-y-auto">
-					<li>
-						<a href={`${template.base}/`} class="text-lg">Home</a>
-					</li>
-					<li>
-						<a href={`${template.base}/research`} class="text-lg"
-							>Research</a
-						>
-					</li>
-					<li>
-						<a href={`${template.base}/papers`} class="text-lg"
-							>Papers</a
-						>
-					</li>
-					<li>
-						<a href={`${template.base}/cv`} class="text-lg">CV</a>
-					</li>
+				</p>
+			</a>
+			<nav aria-label="Primary navigation" class="mx-4 mt-16">
+				<ul class="space-y-4 menu grow shrink menu-md overflow-y-auto w-full">
 					{
-						isBlogPopulated && (
+						navItems.map((item) => (
 							<li>
 								<a
-									href={`${template.base}/blog/1`}
-									class="text-lg"
+									href={item.href}
+									aria-current={item.active ? "page" : undefined}
+									class:list={[
+										"text-lg",
+										{ "menu-active font-semibold": item.active },
+									]}
 								>
-									Blog
+									{item.label}
 								</a>
 							</li>
-						)
+						))
 					}
 				</ul>
-			</div>
+			</nav>
 		</div>
 		<div class="mx-4">
 			<SocialIcons />

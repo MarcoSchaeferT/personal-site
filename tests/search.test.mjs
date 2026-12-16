@@ -4,18 +4,21 @@ import { insertMultiple, load, save } from 'zbsearch';
 import { createSearchDatabase, loadSearchIndex, queryIndex, searchSnippet } from '../src/lib/search.ts';
 import { blogSearchContent, paperSearchUrl, sitePath } from '../src/lib/search-records.ts';
 
-test('a serialized index searches blog bodies and paper abstracts with typo tolerance', async () => {
+test('a serialized index searches projects, blog bodies, and paper abstracts with typo tolerance', async () => {
   const source = createSearchDatabase();
   await insertMultiple(source, [
+    { id: 'project:1', title: 'Telemetry pipeline', content: 'Streaming analytics engine built with Rust.', category: 'project', url: '/projects/telemetry' },
     { id: 'blog:1', title: 'Lab notes', content: 'Separating radium from uraninite.', category: 'blog', url: '/blog/lab' },
     { id: 'paper:1', title: 'Radiation measurements', content: 'Luminescence observed during experiments.', category: 'paper', url: 'https://example.com/paper' },
   ]);
   const db = createSearchDatabase();
   load(db, JSON.parse(JSON.stringify(save(source))));
+  assert.equal((await queryIndex(db, 'telemetr', 'project')).hits[0].id, 'project:1');
   assert.equal((await queryIndex(db, 'radum', 'blog')).hits[0].id, 'blog:1');
   assert.equal((await queryIndex(db, 'luminescence', 'paper')).hits[0].id, 'paper:1');
   assert.equal((await queryIndex(db, 'radiaton', 'paper')).hits[0].id, 'paper:1');
   assert.equal((await queryIndex(db, 'uraninite', 'paper')).count, 0);
+  assert.equal((await queryIndex(db, 'analytics', 'blog')).count, 0);
 });
 
 test('title matches rank first and category filtering happens before the result limit', async () => {
